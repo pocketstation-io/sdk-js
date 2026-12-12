@@ -10,8 +10,8 @@ The package uses the PocketStation Rust engine for capture, routing, and
 shutdown. JavaScript receives audio after it leaves the realtime capture code,
 so model calls and application work do not run on an audio callback.
 
-> The Node SDK remains under active development. Version 0.1.8 targets
-> PocketStation Core 1.1.17 and awaits release qualification. The previous
+> The Node SDK remains under active development. Version 0.1.9 targets
+> PocketStation Core 1.1.18 and awaits dependency and release qualification. The previous
 > published version is 0.1.7.
 > Existing macOS evidence covers selected-application capture and installed
 > same-host Relay receipt in
@@ -31,6 +31,12 @@ physical-capture claims above to additional hosts or operating systems.
 Version 0.1.7 adds explicit browser `audioProfile: 'music-stereo'` reception,
 codec observations and reconnect safety. See [browser Relay reception](docs/reference/browser-relay.md).
 Its root package and all six native packages passed installed-consumer qualification.
+
+Version 0.1.9 prepares a macOS application-only discovery correction. Queries
+using `SourceQuery.kind(SourceKind.APPLICATION)` and exact process observations
+avoid enumerating microphone devices. Unfiltered discovery still includes input
+devices. See the [release handoff](docs/operations/macos-application-only-release.md)
+for publication status; the public Session API is unchanged.
 
 ## Package installation and module modes
 

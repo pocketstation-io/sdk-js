@@ -279,10 +279,11 @@ impl Task for DiscoverSourcesTask {
     type JsValue = Vec<NativeDiscoveredSource>;
 
     fn compute(&mut self) -> Result<Self::Output> {
-        let sources = pocketstation::discover_sources();
         let selected = match &self.query {
-            Some(query) => pocketstation::resolve_query(query, &sources),
-            None => sources,
+            Some(query) => {
+                pocketstation::SourceProvider::discover(&pocketstation::LocalSourceProvider, query)
+            }
+            None => pocketstation::discover_sources(),
         };
         Ok(selected
             .into_iter()

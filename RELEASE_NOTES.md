@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.1.9 — unreleased, prepared 2026-12-11
+
+### Fixed
+
+On macOS, `discoverSources(SourceQuery.kind(SourceKind.APPLICATION))` delegates
+application-only discovery to Core without enumerating microphone devices.
+`discoverProcessInstances()` and exact process-set revalidation use the same
+application-only inventory. Original process start times and duplicate removal
+are preserved. Unfiltered discovery still includes microphone devices.
+
+This release targets Core 1.1.18 and preserves Relay connector 0.1.6, public
+signatures and ordinary addons without AEC. It also includes the Windows
+discovery correction prepared for 0.1.8. No migration is required. Once published,
+upgrade with `npm install pocketstation@0.1.9`. Core dependency resolution,
+native builds and installed-consumer qualification remain pending; see the
+[release handoff](docs/operations/macos-application-only-release.md).
+
 ## 0.1.8 — pending publication
 
 Native packages use published Core 1.1.17. Windows application discovery queries
