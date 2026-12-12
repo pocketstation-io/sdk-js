@@ -3,10 +3,10 @@
 This guide is the handoff for releasing the existing `pocketstation` npm package
 and its six `@pocketstation/native-*` packages from
 [`pocketstation-io/sdk-js`](https://github.com/pocketstation-io/sdk-js).
-Version 0.1.9 targets Core 1.1.18 and Relay connector 0.1.6. It prepares
+Version 0.1.9 uses published Core 1.1.18 and Relay connector 0.1.6. It prepares
 macOS application-only discovery without microphone enumeration and retains
 Windows non-default-output discovery through the existing public APIs.
-Core dependency resolution and publication are pending; follow the
+Native qualification and JavaScript publication are pending; follow the
 [current release handoff](macos-application-only-release.md).
 The previous published 0.1.7 stereo result remains in its separate
 [browser stereo release record](browser-stereo-release.md#completed-release-record).

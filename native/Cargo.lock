@@ -1570,9 +1570,9 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pocketstation"
-version = "1.1.17"
+version = "1.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3523990ff7fcc2c5e44fa085aa4786b62dc74b83405180064256179dae3f436e"
+checksum = "f530fa0f617e9f95f598095a35a396524887f9474757e45365d01dfe95e1217b"
 dependencies = [
  "alsa",
  "cc",

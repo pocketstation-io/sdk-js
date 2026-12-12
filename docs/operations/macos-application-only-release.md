@@ -1,7 +1,7 @@
 # Publish the macOS application-only discovery correction
 
-Status on 11 December 2026: `PARTIAL`. JavaScript 0.1.9 source preparation
-targets Core 1.1.18. No 0.1.9 native archive or publication is qualified yet.
+Status on 12 December 2026 UTC: `PARTIAL`. JavaScript 0.1.9 resolves published
+Core 1.1.18. No 0.1.9 native archive or publication is qualified yet.
 
 On macOS, `discoverSources(SourceQuery.kind(SourceKind.APPLICATION))` delegates
 to Core's application-only inventory. Exact process observations and process-set
@@ -18,22 +18,29 @@ does not dispatch CI or establish locked native build readiness. Publication run
 GitHub-hosted `publish.yml`; this guide does not select an SSH host, provision
 credentials, or establish that another operator has started work.
 
-After the branch is visible, the receiving operator can obtain the actual
-handoff commit without changing a release tag:
+The initial source-only handoff is pushed at
+`f862e907a33a5be127d6bdeafb2984419b795751`; it deliberately retained the old
+Core lock entry. This successor resolves official Core 1.1.18. Use the latest
+branch tip rather than building that initial snapshot.
+
+The receiving operator can obtain the actual handoff commit without changing
+a release tag. Use a clean owned checkout and preserve existing local work
+before switching:
 
 ```sh
 git fetch origin refs/heads/handoff/macos-application-only-0.1.9-publish
 handoff_commit=$(git rev-parse FETCH_HEAD)
 git show --stat "$handoff_commit"
 git ls-remote origin refs/heads/handoff/macos-application-only-0.1.9-publish
+git status --short
+# Continue only with a clean checkout:
+git switch --detach "$handoff_commit"
 ```
 
-Read the guide at that fetched commit and continue from its latest successor.
-The current source requires Core `=1.1.18`, while its Core lock entry still
-identifies official 1.1.17 bytes. Resolve and verify the official 1.1.18 checksum
-before compiling or opening a PR that starts native CI. Commit that lock update
-as a successor and deliver it through the same branch. Keep source preparation,
-successful native execution and final release qualification distinct.
+Read this guide at the fetched commit. Its manifest and lockfile must both name
+Core 1.1.18 and the official checksum below before compiling or opening a PR
+that starts native CI. Keep source preparation, successful native execution and
+final release qualification distinct.
 
 The previous [0.1.8 handoff](https://github.com/pocketstation-io/sdk-js/blob/handoff/windows-discovery-0.1.8-publish/docs/operations/windows-discovery-publication-checkpoint.md)
 remains immutable. Its qualified archives embed Core 1.1.17 and do not contain
@@ -45,7 +52,8 @@ Before accepting the new handoff, record these observed values:
 | Input | Required value |
 | --- | --- |
 | SDK and all six native package versions | `0.1.9` |
-| Core dependency | Exact registry `=1.1.18`, with verified official archive checksum |
+| Core dependency | Exact registry `=1.1.18`, checksum `f530fa0f617e9f95f598095a35a396524887f9474757e45365d01dfe95e1217b` |
+| Core tagged source | `791d395081705b16eb4e75b24e4b6e7843ef0f8c`, tag `pocketstation-v1.1.18` |
 | Relay connector | `0.1.6` |
 | Handoff source | Actual pushed branch and commit, independently read back |
 | Final release source | Actual reviewed clean main commit after normal PR integration |
@@ -54,10 +62,12 @@ Before accepting the new handoff, record these observed values:
 | Manifest | SHA-256 of that run's `release-manifest.json` |
 | Publisher | Verify-only and actual publication run URLs using those same inputs |
 
-Core dependency resolution is currently pending. Do not fabricate a Cargo.lock
-checksum, substitute a local checkout, or publish compatibility values without
-the matching native addon. Run the local gates in the publishing procedure
-before source delivery. Normal PR/main checks must pass before qualification.
+The official Core archive is 790,874 bytes and its source matches the tagged
+commit. Normal Cargo resolution changes only this Core version/checksum;
+the other 305 locked packages and existing notices are unchanged. Do not
+substitute a local Core checkout or publish compatibility values without the
+matching native addon. Run the local gates in the publishing procedure before
+source delivery. Normal PR/main checks must pass before qualification.
 
 The receiving npm owner confirms publication access on the authorized machine
 and owns the actual publisher execution; this Mac's npm login is not a release

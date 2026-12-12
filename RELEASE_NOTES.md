@@ -15,8 +15,8 @@ are preserved. Unfiltered discovery still includes microphone devices.
 This release targets Core 1.1.18 and preserves Relay connector 0.1.6, public
 signatures and ordinary addons without AEC. It also includes the Windows
 discovery correction prepared for 0.1.8. No migration is required. Once published,
-upgrade with `npm install pocketstation@0.1.9`. Core dependency resolution,
-native builds and installed-consumer qualification remain pending; see the
+upgrade with `npm install pocketstation@0.1.9`. The lockfile resolves published
+Core 1.1.18; native builds and installed-consumer qualification remain pending. See the
 [release handoff](docs/operations/macos-application-only-release.md).
 
 ## 0.1.8 — pending publication

@@ -11,7 +11,7 @@ shutdown. JavaScript receives audio after it leaves the realtime capture code,
 so model calls and application work do not run on an audio callback.
 
 > The Node SDK remains under active development. Version 0.1.9 targets
-> PocketStation Core 1.1.18 and awaits dependency and release qualification. The previous
+> published PocketStation Core 1.1.18 and awaits native and release qualification. The previous
 > published version is 0.1.7.
 > Existing macOS evidence covers selected-application capture and installed
 > same-host Relay receipt in

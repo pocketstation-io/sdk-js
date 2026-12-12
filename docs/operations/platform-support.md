@@ -3,8 +3,8 @@
 The package contains native Node support for macOS, Windows, and Linux, but a
 source implementation and a published prebuilt package are separate claims.
 
-Version 0.1.9 is `PARTIAL` pending Core 1.1.18 dependency resolution, native
-archives and installed-consumer qualification. It prepares macOS application-kind
+Version 0.1.9 is `PARTIAL` pending native archives and installed-consumer
+qualification. Its lockfile resolves published Core 1.1.18. It prepares macOS application-kind
 queries and exact process observations that avoid microphone enumeration, while
 preserving unfiltered discovery. It retains the Windows active-render-endpoint
 discovery correction prepared for 0.1.8. Physical Wave Link validation remains
