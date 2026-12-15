@@ -1,7 +1,11 @@
 # Publish the macOS application-only discovery correction
 
-Status on 12 December 2026 UTC: `PARTIAL`. JavaScript 0.1.9 resolves published
-Core 1.1.18. No 0.1.9 native archive or publication is qualified yet.
+Status on 15 December 2026 UTC: `PARTIAL`. JavaScript 0.1.9 source and all seven
+archives are qualified and tagged. Actual npm publication failed on the first
+upload with `E404`; no package was published. Continue from the
+[immutable publication checkpoint](macos-application-only-publication-checkpoint.md)
+after npm publication access is corrected. The procedure below is retained as
+the original release handoff; do not repeat its completed qualification.
 
 On macOS, `discoverSources(SourceQuery.kind(SourceKind.APPLICATION))` delegates
 to Core's application-only inventory. Exact process observations and process-set
