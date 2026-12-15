@@ -247,6 +247,10 @@ describe('Source API behavior parity', () => {
       (source) => source.stableId.kind === SourceKind.SYSTEM_MIX,
     );
     expect(system).toBeDefined();
+    const applications = await discoverSources(SourceQuery.kind(SourceKind.APPLICATION));
+    expect(Object.isFrozen(applications)).toBe(true);
+    expect(applications.every((source) => source.stableId.kind === SourceKind.APPLICATION)).toBe(true);
+    expect(applications.every(Object.isFrozen)).toBe(true);
     expect(await discoverSources(SourceQuery.kind(SourceKind.SYSTEM_MIX))).toHaveLength(1);
     expect(
       await discoverSources(SourceQuery.stableKey(system?.stableId.stableKey ?? 'missing')),

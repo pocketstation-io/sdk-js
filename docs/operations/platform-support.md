@@ -3,10 +3,12 @@
 The package contains native Node support for macOS, Windows, and Linux, but a
 source implementation and a published prebuilt package are separate claims.
 
-Version 0.1.8 is `PARTIAL` pending archive and installed-consumer qualification.
-Its Core 1.1.17 dependency fixes Windows discovery across accessible active render
-endpoints. Physical Wave Link validation is unavailable. This does not expand
-macOS, Linux, mobile, server or custom-backend capture authority.
+Version 0.1.9 is `PARTIAL` pending native archives and installed-consumer
+qualification. Its lockfile resolves published Core 1.1.18. It prepares macOS application-kind
+queries and exact process observations that avoid microphone enumeration, while
+preserving unfiltered discovery. It retains the Windows active-render-endpoint
+discovery correction prepared for 0.1.8. Physical Wave Link validation remains
+unavailable. See the [current release handoff](macos-application-only-release.md).
 
 Retained evidence for published JavaScript package 0.1.7:
 

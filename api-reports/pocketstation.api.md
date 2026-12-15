@@ -44,6 +44,6 @@ export interface RuntimeCompatibilityOptions {
 }
 
 // @public
-export const version = "0.1.8";
+export const version = "0.1.9";
 
 ```
