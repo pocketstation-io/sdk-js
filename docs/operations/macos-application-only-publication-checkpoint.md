@@ -20,6 +20,16 @@ registry check. This is not a completed release.
 - [Actual publisher, attempt 1](https://github.com/pocketstation-io/sdk-js/actions/runs/49458319988): failed; `complete: false`, zero package receipts.
 - Failed publication receipt artifact ID: `16841996589`.
 
+On 18 December 2026, publisher attempt 2 retried only the failed job after the
+operator resumed the task. It again returned `E404` on the first native `PUT`.
+The attempt-2 receipt artifact is `17242917512`; the original attempt-1 artifact
+is retained separately. The package repository metadata matches
+`pocketstation-io/sdk-js`, and the workflow retains `id-token: write`, hosted
+runners and npm 11.9.0. A local read-only `npm trust list` request returned
+`E401`, so this machine cannot inspect or repair the owner's trust settings.
+These observations do not identify the exact owner-side trust mismatch. Further
+publication retries require corrected npm authorization.
+
 The official Core 1.1.18 archive checksum was independently verified as
 `f530fa0f617e9f95f598095a35a396524887f9474757e45365d01dfe95e1217b`.
 Local type/API/example/docs/notices/release-tool checks passed, including 23
